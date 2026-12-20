@@ -1,0 +1,10 @@
+{
+  "beam":        { "sounds": ["lightfruit:beam"],        "subtitle": "subtitles.lightfruit.beam" },
+  "barrage":     { "sounds": ["lightfruit:barrage"],     "subtitle": "subtitles.lightfruit.barrage" },
+  "dash":        { "sounds": ["lightfruit:dash"],        "subtitle": "subtitles.lightfruit.dash" },
+  "sky_charge":  { "sounds": ["lightfruit:sky_charge"],  "subtitle": "subtitles.lightfruit.sky_charge" },
+  "sky_strike":  { "sounds": ["lightfruit:sky_strike"],  "subtitle": "subtitles.lightfruit.sky_strike" },
+  "flight":      { "sounds": ["lightfruit:flight"],      "subtitle": "subtitles.lightfruit.flight" },
+  "impact":      { "sounds": ["lightfruit:impact"],      "subtitle": "subtitles.lightfruit.impact" },
+  "awaken":      { "sounds": ["lightfruit:awaken"],      "subtitle": "subtitles.lightfruit.awaken" }
+}
