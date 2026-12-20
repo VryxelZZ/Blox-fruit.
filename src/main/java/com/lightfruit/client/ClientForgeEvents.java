@@ -4,8 +4,8 @@ import com.lightfruit.LightFruitMod;
 import com.lightfruit.network.ModNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
 import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
@@ -27,11 +27,13 @@ public final class ClientForgeEvents {
         }
     }
 
-    /** Draw the HUD after the vanilla GUI has been rendered. */
+    /**
+     * Forge 1.21 has no generic "after GUI" event, so the HUD is drawn from the chat-overlay hook,
+     * which fires once per frame while the in-game GUI is visible.
+     */
     @SubscribeEvent
-    public static void drawHud(RenderGuiEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
+    public static void drawHud(CustomizeGuiOverlayEvent.Chat event) {
         FruitHudOverlay.render(event.getGuiGraphics(),
-                mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
+                event.getWindow().getGuiScaledWidth(), event.getWindow().getGuiScaledHeight());
     }
 }
